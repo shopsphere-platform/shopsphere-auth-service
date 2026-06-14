@@ -8,7 +8,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/shopsphere_auth
     username: postgres
-    password: anjan
+    password: ${DB_PASSWORD:postgres}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -28,7 +28,7 @@ eureka:
     register-with-eureka: false
 
 jwt:
-  secret: shopsphere-secret-key-must-be-at-least-256-bits-long-for-hmac-sha
+  secret: ${JWT_SECRET:shopsphere-secret-key-must-be-at-least-256-bits-long-for-hmac-sha}
   access-token-expiry: 900000
   refresh-token-expiry: 604800000
 
